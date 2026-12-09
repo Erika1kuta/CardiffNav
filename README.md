@@ -241,16 +241,9 @@ We provide configuration files for popular open-source SLAM algorithms to help y
 
 ### Raw GNSS RF Signals (IF Data)
 
-A key feature of CardiffNav is the inclusion of raw Intermediate Frequency (IF) signal samples, captured by a **Spirent GSS6450** recorder. This data enables full-stack research, from low-level signal processing and algorithm development to testing receiver performance under real-world conditions.
+The Spirent GSS6450 recording is provided as a self-contained HDF5 archive. It contains both original packed IQ streams, automatic gain control (AGC) records, and the recorder configuration and scenario files.
 
-To ensure accessibility and ease of use, the proprietary binary data has been converted to the self-describing **HDF5 format**. Each `.hdf5` file contains the raw IQ samples for two key frequency bands, along with all necessary metadata such as sampling rates and timestamps.
-
-| Channel | Center Frequency  | Bandwidth / Sample Rate |
-| :------ | :---------------- | :---------------------- |
-| **L1**  | 1575.420 MHz      | 10.0 MHz                |
-| **L2**  | 1227.600 MHz      | 30.0 MHz                |
-
-For a complete guide on the HDF5 file structure, metadata details, and Python examples for accessing the data, please see our detailed **[Raw RF Data Usage Guide](RF_DATA_GUIDE.md)**.
+[Download the RF recording (224.9 GB)](https://drive.google.com/file/d/10RA9Wza-GKRQqBCO0DihJrsEfwGRTBr8/view?usp=drive_link) · [RF Data Guide](RF_DATA_GUIDE.md)
 
 ## Contact
 

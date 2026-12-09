@@ -1,71 +1,35 @@
-# CardiffNav: Raw GNSS RF Data Usage Guide
+# CardiffNav Raw GNSS RF Data Guide
 
-## 1. Overview
+This HDF5 file contains the Spirent GSS6450 recording from 17 July 2025. It includes the two original packed IQ streams, automatic gain control (AGC) records, and the recorder configuration and scenario files.
 
-This document provides a detailed guide for using the raw Radio Frequency (RF) signal data included in the CardiffNav dataset. This data was captured using a **Spirent GSS6450** RF recorder and has been converted from its proprietary binary format into the standard, accessible HDF5 (`.hdf5`) format.
+[Download `Dataset_250717135306.hdf5` (224.9 GB)](https://drive.google.com/file/d/10RA9Wza-GKRQqBCO0DihJrsEfwGRTBr8/view?usp=drive_link)
 
-Each HDF5 file encapsulates the raw In-phase and Quadrature (IQ) data, Automatic Gain Control (AGC) information, and all relevant metadata (such as center frequencies, bandwidths, and timestamps) into a single, self-describing file.
+## Read IQ samples
 
-- **Example Dataset File:** `Dataset_250717135306.hdf5`
+Install `h5py` and `numpy`, then run this example from the CardiffNav repository root. It reads the first 100,000 complex samples from slot `0` of `com1`.
 
-## 2. Recording Details
+```python
+import h5py
 
-- **Recording Equipment:** Spirent GSS6450
-- **Original Filename:** `250717135306`
-- **Recording Date:** July 17, 2025
-- **Recording Start Time (UTC):** 13:53:06
-- **Number of Channels Recorded:** 2
+from tools.convert_spirent_rf import read_iq
 
-## 3. HDF5 File Structure
+with h5py.File("Dataset_250717135306.hdf5", "r") as hdf:
+    rf = hdf["RF Recorder"]
+    iq = read_iq(rf["Streams/com1"], slot=0, start=0, stop=100_000)
+    samples = iq[:, 0] + 1j * iq[:, 1]
+```
 
-All data within the file is organized under a top-level group named `RF Recorder`. Its internal structure is as follows:
+Choose `Streams/com1` or `Streams/com2` and slot `0` or `1`. `start` and `stop` are sample indices within that slot, with `stop` excluded. The reader returns signed `[I, Q]` pairs with values from −8 to 7.
 
-- **📂 Group: `RF Recorder`**
-  - **📄 Dataset: `IQ Data`**
-    - **Description:** The core IQ RF signal data, arranged as an N x 4 matrix.
-    - **Shape:** `(N, 4)`, where N is the total number of samples.
-    - **Data Type:** `int8` (8-bit signed integer, range -8 to 7).
-    - **Column Definition:** `[Channel 1 I, Channel 1 Q, Channel 2 I, Channel 2 Q]`
+## File contents
 
-  - **📄 Dataset: `Automatic Gain Control`**
-    - **Description:** The recorder's AGC output during the recording session.
-    - **Shape:** `(M, 8)`, where M is the number of AGC log entries.
-    - **Data Type:** `uint32`
-    - **Column Definition:**
-      1. XFER Count for FPGA A
-      2. AGC Readback for Channel 1
-      3. AGC Readback for Channel 2
-      4. AGC Readback for Channel 3
-      5. AGC Readback for Channel 4
-      6. LNA Setting for RF1 Input
-      7. LNA Setting for RF2 Input
-      8. LNA Setting for RF3 Input
+| Path under `RF Recorder` | Contents |
+| --- | --- |
+| `Streams/com1` and `Streams/com2` | Packed IQ words and the corresponding recorder headers. |
+| `Recorded Signals` | Center frequencies and nominal bandwidths for GPS L1, GPS L2, GPS L5, and GLONASS L1. |
+| `Automatic Gain Control` | 952 AGC records. The `columns` attribute gives the field names. |
+| `Original Sidecars` | The original `.scn`, `.agc`, and `.rc` files. |
 
-  - **📄 Dataset: `Channel Frequencies`**
-    - **Description:** The center frequency for each recorded channel.
-    - **Shape:** `(2,)`
-    - **Data Type:** `float64`
-    - **Unit:** Hertz (Hz)
+## Recording coverage
 
-  - **📄 Dataset: `Channel Bandwidths`**
-    - **Description:** The bandwidth for each recorded channel, which is equivalent to its sampling rate.
-    - **Shape:** `(2,)`
-    - **Data Type:** `float64`
-    - **Unit:** Hertz (Hz)
-
-  - **📄 Dataset: `Recorder Times`**
-    - **Description:** Unix timestamps for key recording events.
-    - **Shape:** `(3,)`
-    - **Data Type:** `float64`
-    - **Order:** `[Start Time (UTC), Local Start Time, Local Stop Time]`
-
-## 4. Data Characteristics
-
-- **Bit Depth:** The original data was recorded at 4-bit resolution. In this HDF5 file, the samples have been unpacked and are stored as **8-bit signed integers (`int8`)** with a value range from -8 to 7.
-- **Channel Configuration:**
-  - **Channel 1 (L1 Band):** Center Freq 1575.420 MHz, Bandwidth/Sample Rate 10.0 MHz
-  - **Channel 2 (L2 Band):** Center Freq 1227.600 MHz, Bandwidth/Sample Rate 30.0 MHz
-
-## 5. How to Use
-
-We recommend using Python with the `h5py` and `numpy` libraries to access and process the data.
+On 17 July 2025, the RF recorder ran continuously from approximately **13:03 to 13:49 UTC**, covering experimental sequences **01–05**. The corresponding ROS recordings span **13:04:13–13:48:37 UTC**.
