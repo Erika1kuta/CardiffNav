@@ -42,6 +42,7 @@ This repository provides RINEX files, ground-truth trajectories, sensor calibrat
 | Resource | Access |
 | :------- | :----- |
 | Dataset recordings | [Google Drive folder](https://drive.google.com/drive/folders/1OgGFd60zfv1RqU3zQvtJYb9qs8K6ztRR?usp=drive_link) |
+| GNSS and IMU only (sequences 01–05, 530 MB total) | [Download rosbags](https://drive.google.com/drive/folders/1FwMX5YUpP8gUDFg-F81CalY4CD5FetnV?usp=sharing) |
 | University dataset record and access requests | [Cardiff University · DOI: 10.17035/cardiff.33329613](https://doi.org/10.17035/cardiff.33329613) |
 | RINEX observations and navigation files | [RINEX](RINEX) |
 | Ground-truth trajectories | [GroundTruth](GroundTruth) |
@@ -136,7 +137,8 @@ The following table summarizes the characteristics of each sequence:
 
 This sequence emulates the most common challenges for GNSS in urban driving: signal obstruction and severe multipath effects. It combines dynamic driving and stationary periods to test algorithm accuracy and robustness in complex urban settings.
 
-- [Dataset download (shared Google Drive folder)](https://drive.google.com/file/d/16QKT49U5QrTZUeJoNPNkaDkxiTYGzzMp/view?usp=drive_link)
+- [Full recording](https://drive.google.com/file/d/16QKT49U5QrTZUeJoNPNkaDkxiTYGzzMp/view?usp=drive_link)
+- [GNSS and IMU only (130.6 MB rosbag)](https://drive.google.com/file/d/1lDl0xaGiaAW7BLiVv3-3Hq21kRYmpirh/view?usp=drivesdk)
 - [RINEX Observation(Raw Measurements) File](RINEX/cardiff1.obs)
 - [RINEX Navigation(Ephemeris) File](RINEX/cardiff.nav)
 - [Ground Truth (TUM format, ENU)](GroundTruth/cardiff1_enu.tum)
@@ -153,7 +155,8 @@ This sequence emulates the most common challenges for GNSS in urban driving: sig
 
 This sequence evaluates performance during continuous transitions between multiple scene types (Suburban -> Deep Urban -> Highway), posing significant challenges including high-speed motion and feature-sparse environments.
 
-- [Dataset download (shared Google Drive folder)](https://drive.google.com/file/d/13vdkGe3vOXTlZ83wAuCDd3dbfWvLjrU2/view?usp=drive_link)
+- [Full recording](https://drive.google.com/file/d/13vdkGe3vOXTlZ83wAuCDd3dbfWvLjrU2/view?usp=drive_link)
+- [GNSS and IMU only (205.8 MB rosbag)](https://drive.google.com/file/d/16rQNRDbhP2Jv8xP6jzGI1MM0PqJlTwUd/view?usp=drivesdk)
 - [RINEX Observation(Raw Measurements) File](RINEX/cardiff2.obs)
 - [RINEX Navigation(Ephemeris) File](RINEX/cardiff.nav)
 - [Ground Truth (TUM format, ENU)](GroundTruth/cardiff2_enu.tum)
@@ -170,7 +173,8 @@ This sequence evaluates performance during continuous transitions between multip
 
 This sequence focuses on system robustness under continuous, intermittent GNSS interference coupled with low-speed, congested traffic, creating an environment dominated by severe NLOS and multipath effects.
 
-- [Dataset download (shared Google Drive folder)](https://drive.google.com/file/d/1V4twRe04J0Pm9R3H5jqq0vOflQLQZBpg/view?usp=drive_link)
+- [Full recording](https://drive.google.com/file/d/1V4twRe04J0Pm9R3H5jqq0vOflQLQZBpg/view?usp=drive_link)
+- [GNSS and IMU only (97.5 MB rosbag)](https://drive.google.com/file/d/1NDIJK50DubCyYBEEKyL7w4vMwiUoV_8V/view?usp=drivesdk)
 - [RINEX Observation(Raw Measurements) File](RINEX/cardiff3.obs)
 - [RINEX Navigation(Ephemeris) File](RINEX/cardiff.nav)
 - [Ground Truth (TUM format, ENU)](GroundTruth/cardiff3_enu.tum)
@@ -187,7 +191,8 @@ This sequence focuses on system robustness under continuous, intermittent GNSS i
 
 This sequence tests a system's ability to re-converge after a complete GNSS outage. The vehicle exits a 715m tunnel at high speed and immediately transitions onto a LiDAR-feature-sparse bridge.
 
-- [Dataset download (shared Google Drive folder)](https://drive.google.com/file/d/1ZnyYK1G0kGx7187euVd-P8ClWBuxJh5W/view?usp=drive_link)
+- [Full recording](https://drive.google.com/file/d/1ZnyYK1G0kGx7187euVd-P8ClWBuxJh5W/view?usp=drive_link)
+- [GNSS and IMU only (33.5 MB rosbag)](https://drive.google.com/file/d/1AAWRBLN_1KFZwOxhZI-z8UrHtIkVHUkn/view?usp=drivesdk)
 - [RINEX Observation(Raw Measurements) File](RINEX/cardiff4.obs)
 - [RINEX Navigation(Ephemeris) File](RINEX/cardiff.nav)
 - [Ground Truth (TUM format, ENU)](GroundTruth/cardiff4_enu.tum)
@@ -204,7 +209,8 @@ This sequence tests a system's ability to re-converge after a complete GNSS outa
 
 The mirror of Sequence 04, this tests the system's dead-reckoning capability when entering a prolonged GNSS outage with pre-existing error accumulated from a LiDAR-degraded environment.
 
-- [Dataset download (shared Google Drive folder)](https://drive.google.com/file/d/1udnTOPLbi4tb_KkR43ka98Ia998ltlJE/view?usp=drive_link)
+- [Full recording](https://drive.google.com/file/d/1udnTOPLbi4tb_KkR43ka98Ia998ltlJE/view?usp=drive_link)
+- [GNSS and IMU only (62.2 MB rosbag)](https://drive.google.com/file/d/1xeSglRXqnHU0kGcZV8I-Xu472Avp7veE/view?usp=drivesdk)
 - [RINEX Observation(Raw Measurements) File](RINEX/cardiff5.obs)
 - [RINEX Navigation(Ephemeris) File](RINEX/cardiff.nav)
 - [Ground Truth (TUM format, ENU)](GroundTruth/cardiff5_enu.tum)
